@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnadoluOS Topluluk Forumu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a1d21;
+            --header-bg:    #1a1d21;
+            --accent:       #e8a838;
+            --accent-blue:  #0088cc;
+            --bg-main:      #f3f4f6;
+            --bg-card:      #ffffff;
+            --bg-sidebar:   #f8f9fa;
+            --text-main:    #1c1e21;
+            --text-muted:   #6b7280;
+            --text-light:   #9ca3af;
+            --border-color: #e5e7eb;
+            --hover-bg:     #f9fafb;
+            --row-hover:    #f0f7ff;
+            --shadow-sm:    0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-md:    0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+            --radius-sm:    6px;
+            --radius-md:    10px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .header-top-bar {
+            background: #111316;
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            display: none;
+        }
+
+        .header-top-bar.show { display: block; }
+
+        .header-top-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+        }
+
+        .header-top-link {
+            color: rgba(255,255,255,0.45);
+            font-size: 11px;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .header-top-link:hover { color: var(--accent); }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--accent) 0%, #c8891a 100%);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 900;
+            color: #1a1d21;
+            letter-spacing: -1px;
+            box-shadow: 0 2px 8px rgba(232,168,56,0.35);
+        }
+
+        .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+
+        .brand-name {
+            font-size: 17px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.3px;
+        }
+
+        .brand-sub {
+            font-size: 10px;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex: 1;
+            padding-left: 20px;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.2s;
+            white-space: nowrap;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: inherit;
+        }
+
+        .nav-link:hover {
+            color: #fff;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .nav-link.active {
+            color: var(--accent);
+            background: rgba(232,168,56,0.12);
+        }
+
+        .user-nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent-blue), #0066aa);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            border: 2px solid rgba(255,255,255,0.15);
+            transition: border-color 0.2s;
+        }
+
+        .user-avatar:hover { border-color: var(--accent); }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 6px 12px;
+        }
+
+        .mobile-menu-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 99;
+        }
+
+        .mobile-menu-overlay.show { display: block; }
+
+        .mobile-sidebar {
+            display: none;
+            position: fixed;
+            left: 0;
+            top: 60px;
+            width: 280px;
+            height: calc(100vh - 60px);
+            background: var(--bg-card);
+            z-index: 100;
+            overflow-y: auto;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+        }
+
+        .mobile-sidebar.show { display: block; }
+
+        .breadcrumb-bar {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .breadcrumb-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 10px 24px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .breadcrumb-inner a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .breadcrumb-inner a:hover { text-decoration: underline; }
+
+        .main-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px 24px 60px;
+            display: grid;
+            grid-template-columns: 220px 1fr 280px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .left-sidebar {
+            position: sticky;
+            top: 84px;
+        }
+
+        .left-sidebar-section {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .left-sidebar-title {
+            padding: 12px 16px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-sidebar);
+        }
+
+        .left-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.15s;
+            border-bottom: 1px solid var(--border-color);
+            background: transparent;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+        }
+
+        .left-nav-item:last-child { border-bottom: none; }
+
+        .left-nav-item:hover {
+            background: var(--hover-bg);
+            color: var(--accent-blue);
+        }
+
+        .left-nav-item.active {
+            background: #eff6ff;
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .left-nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .left-nav-count {
+            margin-left: auto;
+            font-size: 11px;
+            color: var(--text-muted);
+            background: var(--bg-main);
+            padding: 2px 7px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .left-nav-icon {
+            font-size: 15px;
+            width: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .content-area { min-width: 0; }
+
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            gap: 12px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 4px;
+        }
+
+        .filter-tab {
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        .filter-tab:hover { color: var(--text-main); background: var(--hover-bg); }
+
+        .filter-tab.active {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .filter-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-select {
+            padding: 7px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            color: var(--text-main);
+            background: var(--bg-card);
+            font-family: inherit;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .topic-list {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .topic-list-head {
+            display: grid;
+            grid-template-columns: 1fr 140px 80px 110px;
+            padding: 11px 20px;
+            background: var(--bg-sidebar);
+            border-bottom: 1px solid var(--border-color);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+
+        .topic-item {
+            display: grid;
+            grid-template-columns: 1fr 140px 80px 110px;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-color);
+            align-items: center;
+            transition: background 0.15s;
+            cursor: pointer;
+            gap: 8px;
+        }
+
+        .topic-item:last-child { border-bottom: none; }
+
+        .topic-item:hover { background-color: var(--row-hover); }
+
+        .topic-main {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .topic-title-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .topic-title {
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            line-height: 1.4;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topic-item:hover .topic-title { color: var(--accent-blue); }
+
+        .topic-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .category-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .cat-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .cat-freebsd { background: #fff3e0; color: #b45309; }
+        .cat-freebsd .cat-dot { background: #e8a838; }
+
+        .cat-asp { background: #f0fdf4; color: #166534; }
+        .cat-asp .cat-dot { background: #22c55e; }
+
+        .cat-teknofest { background: #eff6ff; color: #1d4ed8; }
+        .cat-teknofest .cat-dot { background: #3b82f6; }
+
+        .cat-ai { background: #faf5ff; color: #7e22ce; }
+        .cat-ai .cat-dot { background: #a855f7; }
+
+        .author-col {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .author-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .author-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .replies-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .replies-number {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1;
+        }
+
+        .replies-label {
+            font-size: 10px;
+            color: var(--text-light);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .date-col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 2px;
+        }
+
+        .date-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .empty-state {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.4;
+        }
+
+        .empty-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .empty-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .loading-state {
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .loading-dots {
+            display: inline-flex;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .loading-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: dotPulse 1.4s infinite ease-in-out;
+        }
+
+        .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes dotPulse {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        #topicReader {
+            display: none;
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .reader-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-sidebar);
+        }
+
+        .reader-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s;
+            margin-bottom: 16px;
+        }
+
+        .reader-back-btn:hover {
+            background: var(--hover-bg);
+            border-color: var(--border-color);
+        }
+
+        #readerTitle {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0 0 12px 0;
+            line-height: 1.3;
+        }
+
+        #readerMeta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .reader-body {
+            padding: 28px 24px;
+        }
+
+        #readerText {
+            line-height: 1.75;
+            font-size: 15px;
+            color: var(--text-main);
+            white-space: pre-wrap;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: sticky;
+            top: 84px;
+        }
+
+        .sidebar-box {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .sidebar-box-header {
+            padding: 12px 18px;
+            background: var(--bg-sidebar);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sidebar-box-header h3 {
+            margin: 0;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-box-body { padding: 16px 18px; }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stat-item:last-child { border-bottom: none; }
+
+        .stat-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .stat-count {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: var(--bg-main);
+            padding: 3px 9px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .quick-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .quick-stat-item {
+            background: var(--bg-main);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .quick-stat-number {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .quick-stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .fab-button {
+            position: fixed;
+            bottom: 36px;
+            right: 36px;
+            background: var(--accent);
+            color: #1a1d21;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+            font-weight: 300;
+            box-shadow: 0 4px 20px rgba(232,168,56,0.45);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+            border: none;
+        }
+
+        .fab-button:hover {
+            transform: scale(1.12) rotate(90deg);
+            box-shadow: 0 6px 28px rgba(232,168,56,0.55);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(4px);
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            width: 100%;
+            max-width: 680px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 20px 28px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-sidebar);
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg-main);
+            color: var(--text-muted);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+            font-family: inherit;
+        }
+
+        .modal-close:hover { background: var(--border-color); color: var(--text-main); }
+
+        .modal-body { padding: 24px 28px; }
+
+        .form-group { margin-bottom: 18px; }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: inherit;
+            background: var(--bg-main);
+            color: var(--text-main);
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-blue);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0,136,204,0.1);
+        }
+
+        .form-control::placeholder { color: var(--text-light); }
+
+        textarea.form-control {
+            height: 160px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .modal-footer {
+            padding: 16px 28px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            background: var(--bg-sidebar);
+        }
+
+        .btn {
+            padding: 10px 22px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .btn-cancel {
+            background: var(--bg-main);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-cancel:hover { background: var(--border-color); }
+
+        .btn-submit {
+            background: var(--accent-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-submit:hover {
+            background: #0077b6;
+            box-shadow: 0 4px 12px rgba(0,136,204,0.35);
+        }
+
+        footer {
+            background: var(--primary-dark);
+            color: rgba(255,255,255,0.45);
+            text-align: center;
+            padding: 40px 24px;
+            margin-top: 20px;
+            font-size: 13px;
+            line-height: 2;
+            border-top: 3px solid var(--accent);
+        }
+
+        footer strong { color: rgba(255,255,255,0.85); }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        footer a:hover { text-decoration: underline; }
+
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer-divider {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            margin: 16px 0;
+        }
+
+        /* RESPONSIVE TASARIM */
+        @media (max-width: 1100px) {
+            .main-container {
+                grid-template-columns: 200px 1fr;
+            }
+            .sidebar { display: none; }
+        }
+
+        @media (max-width: 900px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                padding: 16px;
+            }
+            .left-sidebar { display: none; }
+            .sidebar { display: none; }
+            .header-nav { display: none; }
+            .mobile-menu-toggle { display: block; }
+            .header-top-bar.show { display: block; }
+            .topic-list-head { display: none; }
+            .topic-item {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filter-tabs {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .filter-tab {
+                flex: 1;
+                text-align: center;
+                padding: 8px 6px;
+                font-size: 12px;
+            }
+            .filter-right {
+                width: 100%;
+            }
+            .filter-select {
+                width: 100%;
+            }
+            .topic-item {
+                padding: 12px 16px;
+            }
+            .author-col {
+                margin-top: 8px;
+            }
+            .replies-col, .date-col {
+                flex-direction: row;
+                align-items: center;
+                gap: 8px;
+                margin-top: 8px;
+            }
+            .replies-number {
+                font-size: 14px;
+            }
+            .date-text {
+                font-size: 11px;
+            }
+            .fab-button {
+                bottom: 24px;
+                right: 24px;
+                width: 50px;
+                height: 50px;
+                font-size: 22px;
+            }
+            .breadcrumb-inner {
+                font-size: 11px;
+                padding: 8px 16px;
+            }
+            .brand-text { display: none; }
+            .brand-logo {
+                width: 32px;
+                height: 32px;
+                font-size: 16px;
+            }
+            .brand-name {
+                font-size: 14px;
+            }
+            .header-container {
+                padding: 0 16px;
+                height: 56px;
+            }
+            .modal-content {
+                max-width: 95vw;
+            }
+            .modal-body {
+                padding: 16px 20px;
+            }
+            .modal-header {
+                padding: 16px 20px;
+            }
+            .modal-footer {
+                padding: 12px 20px;
+                gap: 8px;
+            }
+            .btn {
+                padding: 8px 16px;
+                font-size: 12px;
+            }
+            textarea.form-control {
+                height: 120px;
+            }
+            .reader-body {
+                padding: 16px 20px;
+            }
+            #readerTitle {
+                font-size: 18px;
+            }
+            #readerText {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-container {
+                padding: 12px;
+                gap: 12px;
+            }
+            .breadcrumb-bar { display: none; }
+            .header-container {
+                padding: 0 12px;
+                gap: 8px;
+            }
+            .brand-logo {
+                width: 28px;
+                height: 28px;
+                font-size: 14px;
+            }
+            .user-avatar {
+                width: 32px;
+                height: 32px;
+                font-size: 13px;
+            }
+            .filter-tabs {
+                flex-wrap: wrap;
+            }
+            .filter-tab {
+                flex: 1 1 calc(33.333% - 3px);
+                padding: 6px 4px;
+                font-size: 11px;
+            }
+            .topic-item {
+                padding: 10px 12px;
+            }
+            .topic-title {
+                font-size: 13px;
+            }
+            .author-name {
+                font-size: 12px;
+            }
+            .category-badge {
+                font-size: 10px;
+                padding: 2px 6px;
+            }
+            .quick-stats {
+                grid-template-columns: 1fr;
+            }
+            .fab-button {
+                width: 48px;
+                height: 48px;
+                font-size: 20px;
+                bottom: 20px;
+                right: 20px;
+            }
+            .modal-content {
+                max-width: 100%;
+            }
+            .form-control {
+                padding: 9px 12px;
+                font-size: 16px;
+            }
+            textarea.form-control {
+                height: 100px;
+            }
+            footer {
+                padding: 24px 16px;
+                font-size: 12px;
+                line-height: 1.8;
+            }
+            .footer-links {
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-top-bar" id="headerTopBar">
+            <div class="header-top-inner">
+                <a href="https://anadoluoss.netlify.app/" class="header-top-link">AnadoluOS İnternet Sitesi</a>
+                <a href="https://anadoluoss.netlify.app/" class="header-top-link">Belgeler</a>
+                <a class="header-top-link" onclick="cikisYap()">Çıkış Yap</a>
+            </div>
+        </div>
+        <div class="header-container">
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" onclick="toggleMobileMenu()">☰</button>
+            <a class="brand" onclick="goHome()">
+                <div class="brand-logo">A</div>
+                <div class="brand-text">
+                    <span class="brand-name">AnadoluOS</span>
+                    <span class="brand-sub">Topluluk Forumu</span>
+                </div>
+            </a>
+            <nav class="header-nav">
+                <button class="nav-link active" onclick="goHome()">Konular</button>
+                <button class="nav-link" onclick="setView('popular')">Kategoriler</button>
+                <button class="nav-link" onclick="setView('popular')">Popüler</button>
+                <a href="https://anadoluoss.netlify.app/" class="nav-link">Belgeler</a>
+            </nav>
+            <div class="user-nav">
+                <div class="user-avatar" id="avatar" onclick="cikisYap()">👤</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE SIDEBAR -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="closeMobileMenu()"></div>
+    <div class="mobile-sidebar" id="mobileSidebar">
+        <div class="left-sidebar-section" style="margin: 0; border-radius: 0; border-left: none; border-right: none; border-top: none;">
+            <div class="left-sidebar-title">Görünüm</div>
+            <button class="left-nav-item active" id="mob-btn-latest" onclick="setView('latest'); closeMobileMenu()">
+                <span class="left-nav-icon">🕒</span>
+                En Son
+            </button>
+            <button class="left-nav-item" id="mob-btn-popular" onclick="setView('popular'); closeMobileMenu()">
+                <span class="left-nav-icon">🔥</span>
+                Popüler
+            </button>
+            <button class="left-nav-item" id="mob-btn-unanswered" onclick="setView('unanswered'); closeMobileMenu()">
+                <span class="left-nav-icon">📌</span>
+                Yanıtsız
+            </button>
+        </div>
+
+        <div class="left-sidebar-section" style="margin: 0; border-radius: 0; border-left: none; border-right: none;">
+            <div class="left-sidebar-title">Kategoriler</div>
+            <button class="left-nav-item" id="mob-btn-cat-freebsd" onclick="setCategory('cat-freebsd'); closeMobileMenu()">
+                <span class="left-nav-dot" style="background:#e8a838;"></span>
+                FreeBSD Çekirdeği
+                <span class="left-nav-count" id="mob-cnt-freebsd">0</span>
+            </button>
+            <button class="left-nav-item" id="mob-btn-cat-asp" onclick="setCategory('cat-asp'); closeMobileMenu()">
+                <span class="left-nav-dot" style="background:#22c55e;"></span>
+                ASP Paket Yöneticisi
+                <span class="left-nav-count" id="mob-cnt-asp">0</span>
+            </button>
+            <button class="left-nav-item" id="mob-btn-cat-teknofest" onclick="setCategory('cat-teknofest'); closeMobileMenu()">
+                <span class="left-nav-dot" style="background:#3b82f6;"></span>
+                Teknofest Ekibi
+                <span class="left-nav-count" id="mob-cnt-teknofest">0</span>
+            </button>
+            <button class="left-nav-item" id="mob-btn-cat-ai" onclick="setCategory('cat-ai'); closeMobileMenu()">
+                <span class="left-nav-dot" style="background:#a855f7;"></span>
+                AnadoluAI
+                <span class="left-nav-count" id="mob-cnt-ai">0</span>
+            </button>
+            <button class="left-nav-item" id="mob-btn-cat-all" onclick="setCategory(''); closeMobileMenu()">
+                <span class="left-nav-icon">↔</span>
+                Tüm Kategoriler
+            </button>
+        </div>
+
+        <div class="left-sidebar-section" style="margin: 0; border-radius: 0; border-left: none; border-right: none;">
+            <div class="left-sidebar-title">Etiketler</div>
+            <button class="left-nav-item" id="mob-btn-tag-freebsd" onclick="setTag('freebsd'); closeMobileMenu()">
+                <span class="left-nav-icon">🏷</span>
+                freebsd
+            </button>
+            <button class="left-nav-item" id="mob-btn-tag-asp" onclick="setTag('asp'); closeMobileMenu()">
+                <span class="left-nav-icon">🏷</span>
+                asp
+            </button>
+            <button class="left-nav-item" id="mob-btn-tag-teknofest" onclick="setTag('teknofest'); closeMobileMenu()">
+                <span class="left-nav-icon">🏷</span>
+                teknofest
+            </button>
+            <button class="left-nav-item" id="mob-btn-tag-ai" onclick="setTag('yapay-zeka'); closeMobileMenu()">
+                <span class="left-nav-icon">🏷</span>
+                yapay-zeka
+            </button>
+        </div>
+    </div>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb-bar">
+        <div class="breadcrumb-inner">
+            <a onclick="goHome()">Ana Sayfa</a>
+            <span>›</span>
+            <span>Tüm Konular</span>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-container">
+
+        <!-- LEFT SIDEBAR (DESKTOP) -->
+        <aside class="left-sidebar">
+            <div class="left-sidebar-section">
+                <div class="left-sidebar-title">Görünüm</div>
+                <button class="left-nav-item active" id="btn-latest" onclick="setView('latest')">
+                    <span class="left-nav-icon">🕒</span>
+                    En Son
+                </button>
+                <button class="left-nav-item" id="btn-popular" onclick="setView('popular')">
+                    <span class="left-nav-icon">🔥</span>
+                    Popüler
+                </button>
+                <button class="left-nav-item" id="btn-unanswered" onclick="setView('unanswered')">
+                    <span class="left-nav-icon">📌</span>
+                    Yanıtsız
+                </button>
+            </div>
+
+            <div class="left-sidebar-section">
+                <div class="left-sidebar-title">Kategoriler</div>
+                <button class="left-nav-item" id="btn-cat-freebsd" onclick="setCategory('cat-freebsd')">
+                    <span class="left-nav-dot" style="background:#e8a838;"></span>
+                    FreeBSD Çekirdeği
+                    <span class="left-nav-count" id="cnt-freebsd">0</span>
+                </button>
+                <button class="left-nav-item" id="btn-cat-asp" onclick="setCategory('cat-asp')">
+                    <span class="left-nav-dot" style="background:#22c55e;"></span>
+                    ASP Paket Yöneticisi
+                    <span class="left-nav-count" id="cnt-asp">0</span>
+                </button>
+                <button class="left-nav-item" id="btn-cat-teknofest" onclick="setCategory('cat-teknofest')">
+                    <span class="left-nav-dot" style="background:#3b82f6;"></span>
+                    Teknofest Ekibi
+                    <span class="left-nav-count" id="cnt-teknofest">0</span>
+                </button>
+                <button class="left-nav-item" id="btn-cat-ai" onclick="setCategory('cat-ai')">
+                    <span class="left-nav-dot" style="background:#a855f7;"></span>
+                    AnadoluAI
+                    <span class="left-nav-count" id="cnt-ai">0</span>
+                </button>
+                <button class="left-nav-item" id="btn-cat-all" onclick="setCategory('')">
+                    <span class="left-nav-icon">↔</span>
+                    Tüm Kategoriler
+                </button>
+            </div>
+
+            <div class="left-sidebar-section">
+                <div class="left-sidebar-title">Etiketler</div>
+                <button class="left-nav-item" id="btn-tag-freebsd" onclick="setTag('freebsd')">
+                    <span class="left-nav-icon">🏷</span>
+                    freebsd
+                </button>
+                <button class="left-nav-item" id="btn-tag-asp" onclick="setTag('asp')">
+                    <span class="left-nav-icon">🏷</span>
+                    asp
+                </button>
+                <button class="left-nav-item" id="btn-tag-teknofest" onclick="setTag('teknofest')">
+                    <span class="left-nav-icon">🏷</span>
+                    teknofest
+                </button>
+                <button class="left-nav-item" id="btn-tag-ai" onclick="setTag('yapay-zeka')">
+                    <span class="left-nav-icon">🏷</span>
+                    yapay-zeka
+                </button>
+            </div>
+        </aside>
+
+        <!-- CONTENT -->
+        <div class="content-area">
+
+            <!-- TOPIC READER -->
+            <div id="topicReader">
+                <div class="reader-header">
+                    <button class="reader-back-btn" onclick="kapatOkuyucu()">← Listeye Dön</button>
+                    <h2 id="readerTitle"></h2>
+                    <div id="readerMeta"></div>
+                </div>
+                <div class="reader-body">
+                    <div id="readerText"></div>
+                </div>
+            </div>
+
+            <!-- FILTER BAR -->
+            <div class="filter-bar">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" id="tab-latest" onclick="setView('latest')">En Son</button>
+                    <button class="filter-tab" id="tab-popular" onclick="setView('popular')">Popüler</button>
+                    <button class="filter-tab" id="tab-unanswered" onclick="setView('unanswered')">Yanıtsız</button>
+                </div>
+                <div class="filter-right">
+                    <select class="filter-select" id="cat-select" onchange="setCategory(this.value)">
+                        <option value="">Tüm Kategoriler</option>
+                        <option value="cat-freebsd">FreeBSD Çekirdeği</option>
+                        <option value="cat-asp">ASP Paket Yöneticisi</option>
+                        <option value="cat-teknofest">Teknofest Ekibi</option>
+                        <option value="cat-ai">AnadoluAI</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- TOPIC LIST -->
+            <div class="topic-list" id="topicListContainer">
+                <div class="topic-list-head">
+                    <div>Konu</div>
+                    <div>Yazar</div>
+                    <div style="text-align:center;">Yanıt</div>
+                    <div style="text-align:right;">Son İşlem</div>
+                </div>
+                <div id="postsArea">
+                    <div class="loading-state">
+                        Konular yükleniyor
+                        <div class="loading-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDEBAR (DESKTOP) -->
+        <aside class="sidebar">
+
+            <!-- STATS -->
+            <div class="sidebar-box">
+                <div class="sidebar-box-header">
+                    <span>📊</span>
+                    <h3>Forum İstatistikleri</h3>
+                </div>
+                <div class="sidebar-box-body">
+                    <div class="quick-stats">
+                        <div class="quick-stat-item">
+                            <div class="quick-stat-number" id="totalTopics">0</div>
+                            <div class="quick-stat-label">Konu</div>
+                        </div>
+                        <div class="quick-stat-item">
+                            <div class="quick-stat-number">4</div>
+                            <div class="quick-stat-label">Kategori</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORY DISTRIBUTION -->
+            <div class="sidebar-box">
+                <div class="sidebar-box-header">
+                    <span>📂</span>
+                    <h3>Kategori Dağılımı</h3>
+                </div>
+                <div class="sidebar-box-body" style="padding: 8px 18px;">
+                    <ul id="dynamicCategories" style="list-style:none; padding:0; margin:0;"></ul>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- FAB BUTTON -->
+    <button class="fab-button" onclick="modalAc()">+</button>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="postModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Yeni Konu Oluştur</h2>
+                <button class="modal-close" onclick="modalKapat()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Konu Başlığı</label>
+                    <input type="text" id="modalTitle" class="form-control" placeholder="Özet ve anlaşılır bir başlık girin...">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Kategori</label>
+                    <select id="modalCategory" class="form-control">
+                        <option value="cat-freebsd">AnadoluOS & FreeBSD Çekirdeği</option>
+                        <option value="cat-asp">ASP Paket Yöneticisi (.and formatı)</option>
+                        <option value="cat-teknofest">Teknofest Ekip İçi İletişim</option>
+                        <option value="cat-ai">AnadoluAI Geliştirme Süreci</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">İçerik</label>
+                    <textarea id="modalText" class="form-control" placeholder="Konu detaylarını, terminal çıktılarını veya fikrini buraya detaylıca yaz..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel" onclick="modalKapat()">Vazgeç</button>
+                <button class="btn btn-submit" onclick="konuGonder()">
+                    <span>🚀</span> Konuyu Yayınla
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-links">
+                <a onclick="goHome()">Ana Sayfa</a>
+                <a href="https://anadoluoss.netlify.app/">Belgeler</a>
+                <a href="https://anadoluoss.netlify.app/">İletişim</a>
+            </div>
+            <hr class="footer-divider">
+            Anadolu LLC. tarafından geliştirildi.<br>
+            Kurucular: <strong>Ali Eymen Can &amp; Ömer Eymen Koç &amp; Ege Varol</strong><br>
+            &copy; 2026 Tüm Hakları Saklıdır.
+        </div>
+    </footer>
+
+    <script>
+        // KULLANICI KİMLİĞİ
+        const currentUser = localStorage.getItem('user') || sessionStorage.getItem('user');
+        if (!currentUser) {
+            window.location.href = 'login.html';
+        }
+
+        document.getElementById('avatar').innerText = currentUser.charAt(0).toUpperCase();
+        document.getElementById('avatar').title = currentUser + " (Güvenli Çıkış)";
+
+        function cikisYap() {
+            if(confirm("Kaleden çıkış yapmak istiyor musun?")) {
+                localStorage.clear(); 
+                sessionStorage.clear();
+                window.location.href = 'login.html';
+            }
+        }
+
+        function goHome() {
+            currentView = 'latest';
+            currentCategory = '';
+            currentTag = '';
+            yukle();
+            updateActiveUI();
+        }
+
+        // MOBİL MENU KONTROL
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('mobileSidebar');
+            const overlay = document.getElementById('mobileMenuOverlay');
+            sidebar.classList.toggle('show');
+            overlay.classList.toggle('show');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileSidebar').classList.remove('show');
+            document.getElementById('mobileMenuOverlay').classList.remove('show');
+        }
+
+        // MODAL KONTROL
+        function modalAc() { document.getElementById('postModal').style.display = 'flex'; }
+        function modalKapat() { document.getElementById('postModal').style.display = 'none'; }
+
+        // FİLTRELEME DEĞİŞKENLERİ
+        let currentView = 'latest';
+        let currentCategory = '';
+        let currentTag = '';
+        let forumData = [];
+
+        // VERİ ÇEKME
+        async function yukle() {
+            try {
+                const res = await fetch('http://localhost:5000/api/posts');
+                forumData = await res.json();
+                ekranaBas();
+                kategorileriHesapla();
+            } catch (e) {
+                console.error("Bağlantı Hatası:", e);
+                document.getElementById('postsArea').innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">⚠️</div>
+                        <div class="empty-title">Sunucuya Ulaşılamadı</div>
+                        <div class="empty-sub">Kaleye ulaşılamadı. Sunucu (server.js) açık mı?</div>
+                    </div>`;
+            }
+        }
+
+        // AVATAR RENKLERİ
+        const avatarColors = [
+            '#e8a838','#22c55e','#3b82f6','#a855f7',
+            '#ef4444','#06b6d4','#f97316','#84cc16'
+        ];
+
+        function getAvatarColor(name) {
+            let hash = 0;
+            for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+            return avatarColors[Math.abs(hash) % avatarColors.length];
+        }
+
+        // FİLTRE AYARLA
+        function setView(view) {
+            currentView = view;
+            currentCategory = '';
+            currentTag = '';
+            ekranaBas();
+            updateActiveUI();
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            currentView = 'latest';
+            currentTag = '';
+            ekranaBas();
+            updateActiveUI();
+        }
+
+        function setTag(tag) {
+            currentTag = tag;
+            currentView = 'latest';
+            currentCategory = '';
+            ekranaBas();
+            updateActiveUI();
+        }
+
+        // AKTIF UI GÜNCELLE
+        function updateActiveUI() {
+            // Desktop filtre tabları
+            document.getElementById('tab-latest').classList.remove('active');
+            document.getElementById('tab-popular').classList.remove('active');
+            document.getElementById('tab-unanswered').classList.remove('active');
+            
+            if(currentView === 'latest') document.getElementById('tab-latest').classList.add('active');
+            if(currentView === 'popular') document.getElementById('tab-popular').classList.add('active');
+            if(currentView === 'unanswered') document.getElementById('tab-unanswered').classList.add('active');
+
+            // Desktop sol sidebar görünüm butonları
+            document.getElementById('btn-latest').classList.remove('active');
+            document.getElementById('btn-popular').classList.remove('active');
+            document.getElementById('btn-unanswered').classList.remove('active');
+            
+            if(currentView === 'latest' && !currentCategory && !currentTag) {
+                document.getElementById('btn-latest').classList.add('active');
+            }
+            if(currentView === 'popular' && !currentCategory && !currentTag) {
+                document.getElementById('btn-popular').classList.add('active');
+            }
+            if(currentView === 'unanswered' && !currentCategory && !currentTag) {
+                document.getElementById('btn-unanswered').classList.add('active');
+            }
+
+            // Desktop kategori butonları
+            document.getElementById('btn-cat-freebsd').classList.remove('active');
+            document.getElementById('btn-cat-asp').classList.remove('active');
+            document.getElementById('btn-cat-teknofest').classList.remove('active');
+            document.getElementById('btn-cat-ai').classList.remove('active');
+            document.getElementById('btn-cat-all').classList.remove('active');
+            
+            if(currentCategory === 'cat-freebsd') document.getElementById('btn-cat-freebsd').classList.add('active');
+            if(currentCategory === 'cat-asp') document.getElementById('btn-cat-asp').classList.add('active');
+            if(currentCategory === 'cat-teknofest') document.getElementById('btn-cat-teknofest').classList.add('active');
+            if(currentCategory === 'cat-ai') document.getElementById('btn-cat-ai').classList.add('active');
+            if(currentCategory === '') document.getElementById('btn-cat-all').classList.add('active');
+
+            // MOBİL görünüm butonları
+            document.getElementById('mob-btn-latest').classList.remove('active');
+            document.getElementById('mob-btn-popular').classList.remove('active');
+            document.getElementById('mob-btn-unanswered').classList.remove('active');
+            
+            if(currentView === 'latest' && !currentCategory && !currentTag) {
+                document.getElementById('mob-btn-latest').classList.add('active');
+            }
+            if(currentView === 'popular' && !currentCategory && !currentTag) {
+                document.getElementById('mob-btn-popular').classList.add('active');
+            }
+            if(currentView === 'unanswered' && !currentCategory && !currentTag) {
+                document.getElementById('mob-btn-unanswered').classList.add('active');
+            }
+
+            // MOBİL kategori butonları
+            document.getElementById('mob-btn-cat-freebsd').classList.remove('active');
+            document.getElementById('mob-btn-cat-asp').classList.remove('active');
+            document.getElementById('mob-btn-cat-teknofest').classList.remove('active');
+            document.getElementById('mob-btn-cat-ai').classList.remove('active');
+            document.getElementById('mob-btn-cat-all').classList.remove('active');
+            
+            if(currentCategory === 'cat-freebsd') document.getElementById('mob-btn-cat-freebsd').classList.add('active');
+            if(currentCategory === 'cat-asp') document.getElementById('mob-btn-cat-asp').classList.add('active');
+            if(currentCategory === 'cat-teknofest') document.getElementById('mob-btn-cat-teknofest').classList.add('active');
+            if(currentCategory === 'cat-ai') document.getElementById('mob-btn-cat-ai').classList.add('active');
+            if(currentCategory === '') document.getElementById('mob-btn-cat-all').classList.add('active');
+
+            // Select dropdown
+            document.getElementById('cat-select').value = currentCategory;
+        }
+
+        // KONULARI LİSTELE
+        function ekranaBas() {
+            const area = document.getElementById('postsArea');
+            area.innerHTML = "";
+            
+            let filteredData = [...forumData];
+            
+            if(currentCategory) {
+                filteredData = filteredData.filter(post => post.category === currentCategory);
+            }
+            
+            if(currentTag) {
+                filteredData = filteredData.filter(post => {
+                    const tags = (post.tags || '').split(',').map(t => t.trim().toLowerCase());
+                    return tags.includes(currentTag.toLowerCase());
+                });
+            }
+            
+            if(currentView === 'popular') {
+                filteredData.sort((a, b) => (b.views || 0) - (a.views || 0));
+            } else if(currentView === 'unanswered') {
+                filteredData = filteredData.filter(post => (post.replies || 0) === 0);
+            }
+            
+            filteredData.reverse();
+            
+            if(filteredData.length === 0) {
+                area.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">💬</div>
+                        <div class="empty-title">Konu bulunamadı</div>
+                        <div class="empty-sub">Seçili filtreler için konu yok. Diğer filtreleri deneyin.</div>
+                    </div>`;
+                document.getElementById('totalTopics').innerText = '0';
+                return;
+            }
+
+            document.getElementById('totalTopics').innerText = filteredData.length;
+
+            filteredData.forEach((post) => {
+                const title = post.title || 'İsimsiz Konu';
+                const text = post.text || post.password || ''; 
+                const catClass = post.category || 'cat-freebsd';
+                
+                let catName = "Sistem";
+                if(catClass === 'cat-asp') catName = "ASP Paket";
+                if(catClass === 'cat-teknofest') catName = "Teknofest";
+                if(catClass === 'cat-ai') catName = "AnadoluAI";
+
+                const timeStr = post.date ? new Date(post.date).toLocaleDateString('tr-TR', {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'}) : 'Az önce';
+                const shortDate = post.date ? new Date(post.date).toLocaleDateString('tr-TR', {day:'numeric', month:'short'}) : 'Az önce';
+
+                const authorName = post.author || 'Anonim';
+                const avatarColor = getAvatarColor(authorName);
+
+                const row = document.createElement('div');
+                row.className = 'topic-item';
+                row.onclick = () => konuOku(title, text, post.author, timeStr, catClass, catName);
+
+                row.innerHTML = `
+                    <div class="topic-main">
+                        <div class="topic-title-row">
+                            <span class="topic-title">${title}</span>
+                        </div>
+                        <div class="topic-meta">
+                            <span class="category-badge ${catClass}">
+                                <span class="cat-dot"></span>
+                                ${catName}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="author-col">
+                        <div class="author-avatar" style="background:${avatarColor};">
+                            ${authorName.charAt(0).toUpperCase()}
+                        </div>
+                        <span class="author-name">${authorName}</span>
+                    </div>
+                    <div class="replies-col">
+                        <span class="replies-number">1</span>
+                        <span class="replies-label">Yanıt</span>
+                    </div>
+                    <div class="date-col">
+                        <span class="date-text">${shortDate}</span>
+                        <span class="date-label">Son işlem</span>
+                    </div>
+                `;
+                area.appendChild(row);
+            });
+        }
+
+        // KATEGORİ SAYACI
+        function kategorileriHesapla() {
+            const counts = { 'cat-freebsd': 0, 'cat-asp': 0, 'cat-teknofest': 0, 'cat-ai': 0 };
+            
+            forumData.forEach(post => {
+                if(counts[post.category] !== undefined) {
+                    counts[post.category]++;
+                } else {
+                    counts['cat-freebsd']++;
+                }
+            });
+
+            document.getElementById('cnt-freebsd').innerText = counts['cat-freebsd'];
+            document.getElementById('cnt-asp').innerText = counts['cat-asp'];
+            document.getElementById('cnt-teknofest').innerText = counts['cat-teknofest'];
+            document.getElementById('cnt-ai').innerText = counts['cat-ai'];
+
+            document.getElementById('mob-cnt-freebsd').innerText = counts['cat-freebsd'];
+            document.getElementById('mob-cnt-asp').innerText = counts['cat-asp'];
+            document.getElementById('mob-cnt-teknofest').innerText = counts['cat-teknofest'];
+            document.getElementById('mob-cnt-ai').innerText = counts['cat-ai'];
+
+            const ul = document.getElementById('dynamicCategories');
+            ul.innerHTML = `
+                <li class="stat-item">
+                    <span class="stat-label">
+                        <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#e8a838;"></span>
+                        FreeBSD Çekirdeği
+                    </span>
+                    <span class="stat-count">${counts['cat-freebsd']}</span>
+                </li>
+                <li class="stat-item">
+                    <span class="stat-label">
+                        <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e;"></span>
+                        ASP Paket Yöneticisi
+                    </span>
+                    <span class="stat-count">${counts['cat-asp']}</span>
+                </li>
+                <li class="stat-item">
+                    <span class="stat-label">
+                        <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#3b82f6;"></span>
+                        Teknofest Ekibi
+                    </span>
+                    <span class="stat-count">${counts['cat-teknofest']}</span>
+                </li>
+                <li class="stat-item">
+                    <span class="stat-label">
+                        <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#a855f7;"></span>
+                        AnadoluAI
+                    </span>
+                    <span class="stat-count">${counts['cat-ai']}</span>
+                </li>
+            `;
+        }
+
+        // KONU OKU
+        function konuOku(title, text, author, time, catClass, catName) {
+            document.getElementById('topicListContainer').style.display = 'none';
+            document.getElementById('topicReader').style.display = 'block';
+            
+            document.getElementById('readerTitle').innerText = title;
+            document.getElementById('readerMeta').innerHTML = `
+                <span class="category-badge ${catClass}">
+                    <span class="cat-dot"></span>
+                    ${catName}
+                </span>
+                <span>👤 <strong>${author}</strong> tarafından ${time} tarihinde açıldı.</span>
+            `;
+            document.getElementById('readerText').innerText = text;
+            window.scrollTo(0, 0);
+        }
+
+        function kapatOkuyucu() {
+            document.getElementById('topicReader').style.display = 'none';
+            document.getElementById('topicListContainer').style.display = 'block';
+        }
+
+        // YENİ KONU GÖNDER
+        async function konuGonder() {
+            const title = document.getElementById('modalTitle').value.trim();
+            const text = document.getElementById('modalText').value.trim();
+            const category = document.getElementById('modalCategory').value;
+
+            if(!title || !text) { 
+                alert("Kaleye boş veri yollanamaz! Başlık ve içeriği doldur."); 
+                return; 
+            }
+
+            const yeniPost = {
+                title: title,
+                text: text,
+                category: category,
+                author: currentUser,
+                date: new Date().toISOString()
+            };
+
+            try {
+                await fetch('http://localhost:5000/api/posts', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(yeniPost)
+                });
+
+                document.getElementById('modalTitle').value = "";
+                document.getElementById('modalText').value = "";
+                modalKapat();
+                yukle(); 
+            } catch (e) {
+                alert("Konu gönderilemedi: " + e.message);
+            }
+        }
+
+        // BAŞLAT
+        yukle();
+        updateActiveUI();
+        setInterval(yukle, 10000);
+    </script>
+</body>
+</html>
